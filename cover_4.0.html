@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; background: #0a0a0f; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        canvas { border: 2px solid #00f0ff; box-shadow: 0 0 30px rgba(0,240,255,0.3); }
+    </style>
+</head>
+<body>
+    <canvas id="cover" width="600" height="800"></canvas>
+    <script>
+        const canvas = document.getElementById('cover');
+        const ctx = canvas.getContext('2d');
+        
+        // Background
+        const gradient = ctx.createLinearGradient(0, 0, 600, 800);
+        gradient.addColorStop(0, '#0a0a0f');
+        gradient.addColorStop(0.5, '#1a1a2e');
+        gradient.addColorStop(1, '#0a0a0f');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 600, 800);
+        
+        // Grid lines
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.1)';
+        ctx.lineWidth = 1;
+        for(let i=0; i<600; i+=30) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 800); ctx.stroke();
+        }
+        for(let i=0; i<800; i+=30) {
+            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(600, i); ctx.stroke();
+        }
+        
+        // Title
+        ctx.font = 'bold 80px Arial';
+        ctx.fillStyle = '#00f0ff';
+        ctx.textAlign = 'center';
+        ctx.fillText('LIFE', 300, 280);
+        
+        ctx.font = 'bold 100px Arial';
+        const gradient2 = ctx.createLinearGradient(0, 300, 600, 400);
+        gradient2.addColorStop(0, '#00f0ff');
+        gradient2.addColorStop(1, '#ff3366');
+        ctx.fillStyle = gradient2;
+        ctx.fillText('4.0', 300, 400);
+        
+        // Subtitle
+        ctx.font = '30px Arial';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('THE SENTIENT FUTURE', 300, 470);
+        
+        // Author
+        ctx.font = '24px Arial';
+        ctx.fillStyle = '#888';
+        ctx.fillText('by Tax Meg', 300, 550);
+        
+        // Decorative circle
+        ctx.beginPath();
+        ctx.arc(300, 650, 80, 0, Math.PI * 2);
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(300, 650, 60, 0, Math.PI * 2);
+        ctx.strokeStyle = '#ff3366';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(300, 650, 40, 0, Math.PI * 2);
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        // Brain icon
+        ctx.font = '50px Arial';
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillText('🧠', 300, 665);
+        
+        // Year
+        ctx.font = '18px Arial';
+        ctx.fillStyle = '#444';
+        ctx.fillText('© 2026', 300, 750);
+    </script>
+</body>
+</html>
